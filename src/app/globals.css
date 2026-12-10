@@ -667,3 +667,8 @@ p,li,label,small,nav a,button,input,select,textarea,
  .inside-scene-image{transform:none!important}
  .inside-scene-content{opacity:1!important;transform:none!important}
 }
+
+
+/* Keep the tour flush with the full-bleed inner-page layout */
+.inner-page .inside-tour{width:100%;margin:18px 0 72px}
+@media(max-width:700px){.inner-page .inside-tour{width:100%;margin:12px 0 55px}}
