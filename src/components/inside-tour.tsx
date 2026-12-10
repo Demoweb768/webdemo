@@ -78,7 +78,7 @@ export default function InsideTour({areas}:{areas:Area[]}){
   }finally{setIsTravelling(false)}
  };
  const current=scenes[active];
- return <main className="inside-360-tour inside-360-fullpage" aria-label="Interactive 360 degree venue tour">
+ return <main className={`inside-360-tour inside-360-fullpage${isTravelling?" is-travelling":""}`} aria-label="Interactive 360 degree venue tour">
   <div className="inside-360-viewer" ref={host}/>
   {loading&&<div className="inside-360-loading"><span className="inside-360-spinner"/><span>Opening the 360° experience…</span></div>}
   {error&&<div className="inside-360-error">{error}</div>}
