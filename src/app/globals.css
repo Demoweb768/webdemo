@@ -506,7 +506,8 @@ p,li,label,small,nav a,button,input,select,textarea,
 .inner-page {
   width:100%;
   padding:clamp(64px,8vw,112px) 0 clamp(80px,10vw,140px);
-  overflow:hidden;
+  overflow-x:clip;
+  overflow-y:visible;
 }
 .inner-page > .eyebrow,
 .inner-page > h1,
