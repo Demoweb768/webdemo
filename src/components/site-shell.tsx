@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 const links = [["Home","/"],["About","/about"],["Our Halls","/halls"],["Events","/events"],["Facilities","/facilities"],["Gallery","/gallery"],["Packages","/packages"],["Availability","/availability"],["Contact","/contact"],["FAQ","/faq"]];
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const router = useRouter();
   useEffect(() => {
     document.body.classList.toggle("mobile-menu-active", menuOpen);
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
@@ -14,6 +16,12 @@ export function Header() {
     return () => { document.body.classList.remove("mobile-menu-active"); window.removeEventListener("keydown", closeOnEscape); };
   }, [menuOpen]);
   const closeMenu = () => setMenuOpen(false);
+  const navigateFromMenu = (event: React.MouseEvent<HTMLAnchorElement>, url: string) => {
+    if (!menuOpen) return;
+    event.preventDefault();
+    setMenuOpen(false);
+    window.setTimeout(() => router.push(url), 380);
+  };
   return (
     <header className={`site-header${menuOpen ? " menu-open" : ""}`}>
       <Link className="brand" href="/" onClick={closeMenu}>DEMO <span>CONVENTION CENTRE</span></Link>
@@ -27,8 +35,8 @@ export function Header() {
       <div className={`mobile-menu-backdrop${menuOpen ? " is-open" : ""}`} onClick={closeMenu} aria-hidden="true" />
       <nav id="mobile-navigation" className={`mobile-menu${menuOpen ? " is-open" : ""}`} aria-label="Mobile navigation" aria-hidden={!menuOpen}>
         <p className="mobile-menu-kicker">EXPLORE THE VENUE</p>
-        {links.map(([label,url], index) => <Link key={url} href={url} onClick={closeMenu} tabIndex={menuOpen ? 0 : -1} style={{"--menu-index": index} as React.CSSProperties}><span>{label}</span><span className="menu-arrow" aria-hidden="true">↗</span></Link>)}
-        <Link className="mobile-menu-cta" href="/availability" onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>Enquire about your date <span>↗</span></Link>
+        {links.map(([label,url], index) => <Link key={url} href={url} onClick={(event) => navigateFromMenu(event, url)} tabIndex={menuOpen ? 0 : -1} style={{"--menu-index": index} as React.CSSProperties}><span>{label}</span><span className="menu-arrow" aria-hidden="true">↗</span></Link>)}
+        <Link className="mobile-menu-cta" href="/availability" onClick={(event) => navigateFromMenu(event, "/availability")} tabIndex={menuOpen ? 0 : -1}>Enquire about your date <span>↗</span></Link>
       </nav>
     </header>
   );
