@@ -14,7 +14,7 @@ export default function InsideTour({areas}:{areas:Area[]}){
  const [isFullscreen,setIsFullscreen]=useState(false);
  const viewer=useRef<any>(null);
  const [active,setActive]=useState(0);
- const [loading,setLoading]=useState(true);
+ const [loading,setLoading]=useState(true);\n const [isTravelling,setIsTravelling]=useState(false);
  const [error,setError]=useState("");
  const scenes=useMemo(()=>areas.map((area,index)=>({...area,panorama:area.panorama_url||DEMO_PANORAMAS[index%DEMO_PANORAMAS.length]})),[areas]);
  useEffect(()=>{
@@ -45,15 +45,24 @@ export default function InsideTour({areas}:{areas:Area[]}){
   }catch(e){setError("Fullscreen is not available in this browser.");}
  };
  const choose=async(index:number)=>{
-  if(index<0||index>=scenes.length||index===active)return;
-  setActive(index);setLoading(true);setError("");
-  try{await viewer.current?.setPanorama(scenes[index].panorama,{transition:{effect:"fade",speed:850,rotation:false}});setLoading(false)}
-  catch(e){setLoading(false);setError("This sample panorama is temporarily unavailable. Try another area or upload your own panorama.")}
+  if(index<0||index>=scenes.length||index===active||loading)return;
+  setLoading(true);setIsTravelling(true);setError("");
+  try{
+   const instance=viewer.current;
+   if(instance?.animate) await instance.animate({zoom:85},500);
+   await instance?.setPanorama(scenes[index].panorama,{transition:{effect:"fade",speed:650,rotation:false}});
+   setActive(index);
+   if(instance?.animate) await instance.animate({zoom:0},550);
+   setLoading(false);
+  }catch(e){
+   setLoading(false);
+   setError("This panorama could not be opened. Please try this location again.");
+  }finally{setIsTravelling(false)}
  };
  const current=scenes[active];
  return <section className="inside-360-tour" aria-label="Interactive 360 degree venue tour">
   <div className="inside-360-heading"><div><p className="eyebrow">EXPLORE IN EVERY DIRECTION</p><h2>Look around. You're inside.</h2><p>Drag to look around the space. Use the area selector to move through the venue.</p></div><div className="inside-360-count"><strong>{String(active+1).padStart(2,"0")}</strong><span>/ {String(scenes.length).padStart(2,"0")}</span></div></div>
-  <div className="inside-360-frame" ref={frame}>
+  <div className={`inside-360-frame${isTravelling?" is-travelling":""}`} ref={frame}>
    <div className="inside-360-viewer" ref={host}/>
    {loading&&<div className="inside-360-loading"><span className="inside-360-spinner"/><span>Loading 360° experience</span></div>}
    {error&&<div className="inside-360-error">{error}</div>}
