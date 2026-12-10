@@ -17,6 +17,7 @@ export default async function ContentPage({params}:{params:Promise<{page:string}
  ]);
  if(!content)return <><Header/><main className="inner-page"><p className="eyebrow">CONTENT COMING SOON</p><h1>This page is being prepared.</h1></main><Footer/></>;
  const sections=Array.isArray(content.sections)?content.sections:[];
+ if(page==="inside")return <InsideTour areas={sections}/>;
  const stickyCopy=page==="halls"?{eyebrow:"SPACES THAT INSPIRE",title:"A setting for every kind of gathering.",body:"Explore thoughtfully arranged spaces designed to bring people together."}:{eyebrow:"OUR STORY",title:"A beautiful backdrop for meaningful moments.",body:"Discover a welcoming setting for celebrations, connections and occasions worth remembering."};
  const stickyImage=page==="halls"?"https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=2200&q=88":"https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=2200&q=88";
  return <><Header/><main className="inner-page"><p className="eyebrow">{content.eyebrow}</p><h1>{content.title}</h1><p className="lead">{content.intro}</p>
