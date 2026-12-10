@@ -728,3 +728,27 @@ p,li,label,small,nav a,button,input,select,textarea,
  .inside-360-locations button{padding:16px 13px}
 }
 @media(prefers-reduced-motion:reduce){.inside-360-spinner{animation:none}}
+
+
+/* Keep the 360° tour overlays inside the fullscreen surface. */
+.inside-360-frame{position:relative;isolation:isolate}
+.inside-360-frame:fullscreen{width:100vw;height:100vh;max-width:none;margin:0;background:#101812}
+.inside-360-frame:fullscreen .inside-360-viewer{position:absolute;inset:0;width:100%;height:100%}
+.inside-360-frame:fullscreen .inside-360-topline{top:24px;left:28px;right:28px;z-index:20}
+.inside-360-overlay-controls{position:absolute;z-index:25;top:18px;right:22px}
+.inside-360-overlay-controls button,.inside-360-fullscreen-next{border:1px solid #ffffff55;background:#17251edb;color:#fff;backdrop-filter:blur(16px);padding:11px 15px;font:600 10px 'Manrope',sans-serif;letter-spacing:.08em;cursor:pointer}
+.inside-360-overlay-controls button:hover,.inside-360-fullscreen-next:hover{background:#b99b6c;color:#172019}
+.inside-360-frame:fullscreen .inside-360-fact{position:absolute;z-index:22;left:28px;bottom:28px;max-width:min(360px,38vw);margin:0}
+.inside-360-fullscreen-next{position:absolute;z-index:24;right:28px;bottom:28px}
+.inside-360-fullscreen-next span{margin-left:12px;color:#d5bb8d;font-size:15px}
+.inside-360-fullscreen-next:disabled{opacity:.45;cursor:not-allowed}
+.inside-360-frame:fullscreen .inside-360-fullscreen-next{right:28px;bottom:28px}
+.inside-360-frame:fullscreen .inside-360-overlay-controls{top:18px;right:22px}
+@media(max-width:700px){
+ .inside-360-frame:fullscreen .inside-360-topline{top:14px;left:14px;right:14px}
+ .inside-360-overlay-controls{top:12px;right:12px}
+ .inside-360-overlay-controls button{padding:9px 11px;font-size:9px}
+ .inside-360-frame:fullscreen .inside-360-fact{left:14px;right:14px;bottom:76px;max-width:none;padding:15px 17px}
+ .inside-360-frame:fullscreen .inside-360-fact small{display:none}
+ .inside-360-fullscreen-next,.inside-360-frame:fullscreen .inside-360-fullscreen-next{right:14px;bottom:14px;padding:10px 12px}
+}
