@@ -41,7 +41,6 @@ export function Header() {
       </button>
       <div className={`mobile-menu-backdrop${menuOpen ? " is-open" : ""}`} onClick={closeMenu} aria-hidden="true" />
       <nav id="mobile-navigation" className={`mobile-menu${menuOpen ? " is-open" : ""}`} aria-label="Mobile navigation" aria-hidden={!menuOpen}>
-        <p className="mobile-menu-kicker">EXPLORE THE VENUE</p>
         {menuLinks.map(([label,url], index) => <Link key={url} href={url} onClick={(event) => navigateFromMenu(event, url)} tabIndex={menuOpen ? 0 : -1} style={{"--menu-index": index} as React.CSSProperties}><span>{label}</span><span className="menu-arrow" aria-hidden="true">↗</span></Link>)}
         <Link className="mobile-menu-cta" href="/availability" onClick={(event) => navigateFromMenu(event, "/availability")} tabIndex={menuOpen ? 0 : -1}>Enquire about your date <span>↗</span></Link>
       </nav>
