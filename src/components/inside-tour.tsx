@@ -31,7 +31,7 @@ export default function InsideTour({areas}:{areas:Area[]}){
  const choose=async(index:number)=>{
   if(index<0||index>=scenes.length||index===active)return;
   setActive(index);setLoading(true);setError("");
-  try{await viewer.current?.setPanorama(scenes[index].panorama,{transition:{effect:"fade",duration:850}});setLoading(false)}
+  try{await viewer.current?.setPanorama(scenes[index].panorama,{transition:{effect:"fade",speed:850,rotation:false}});setLoading(false)}
   catch(e){setLoading(false);setError("This sample panorama is temporarily unavailable. Try another area or upload your own panorama.")}
  };
  const current=scenes[active];
