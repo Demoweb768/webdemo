@@ -3,7 +3,8 @@ import {useEffect,useState} from "react";
 import {createClient} from "@supabase/supabase-js";
 const db=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!);
 type Row={id?:string;[key:string]:any};
-const homeFields=[["hero_title","Hero heading",true],["hero_intro","Hero introduction",true],["intro_eyebrow","Introduction label",false],["intro_title","Introduction heading",true],["intro_body","Introduction text",true],["event_title","Events banner heading",true],["event_body","Events banner text",true],["cta_title","Final call-to-action heading",true],["cta_body","Final call-to-action text",true]] as const;\nconst nav=[["overview","Overview"],["pages","Pages & text"],["spaces","Halls"],["gallery","Gallery"],["enquiries","Enquiries"],["settings","Settings"]];
+const homeFields=[["hero_title","Hero heading",true],["hero_intro","Hero introduction",true],["intro_eyebrow","Introduction label",false],["intro_title","Introduction heading",true],["intro_body","Introduction text",true],["event_title","Events banner heading",true],["event_body","Events banner text",true],["cta_title","Final call-to-action heading",true],["cta_body","Final call-to-action text",true]] as const;
+const nav=[["overview","Overview"],["pages","Pages & text"],["spaces","Halls"],["gallery","Gallery"],["enquiries","Enquiries"],["settings","Settings"]];
 export default function AdminDashboard(){
  const [user,U]=useState<any>(null),[tab,T]=useState("overview"),[ready,R]=useState(false),[email,E]=useState(""),[password,P]=useState(""),[error,Err]=useState(""),[notice,N]=useState(""),[busy,B]=useState(false);
  const [pages,Pages]=useState<Row[]>([]),[spaces,Spaces]=useState<Row[]>([]),[gallery,Gallery]=useState<Row[]>([]),[bookings,Bookings]=useState<Row[]>([]),[settings,Settings]=useState<Row[]>([]);
