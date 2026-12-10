@@ -33,7 +33,18 @@ export default function InsideTour({areas}:{areas:Area[]}){
   })();
   return()=>{cancelled=true;viewer.current?.destroy();viewer.current=null};
  },[scenes]);
- useEffect(()=>{\n  const syncFullscreen=()=>setIsFullscreen(document.fullscreenElement===frame.current);\n  document.addEventListener("fullscreenchange",syncFullscreen);\n  return()=>document.removeEventListener("fullscreenchange",syncFullscreen);\n },[]);\n const toggleFullscreen=async()=>{\n  try{if(document.fullscreenElement===frame.current)await document.exitFullscreen();else await frame.current?.requestFullscreen()}catch(e){setError("Fullscreen is not available in this browser.")}\n };\n const choose=async(index:number)=>{
+ useEffect(()=>{
+  const syncFullscreen=()=>setIsFullscreen(document.fullscreenElement===frame.current);
+  document.addEventListener("fullscreenchange",syncFullscreen);
+  return()=>document.removeEventListener("fullscreenchange",syncFullscreen);
+ },[]);
+ const toggleFullscreen=async()=>{
+  try{
+   if(document.fullscreenElement===frame.current) await document.exitFullscreen();
+   else await frame.current?.requestFullscreen();
+  }catch(e){setError("Fullscreen is not available in this browser.");}
+ };
+ const choose=async(index:number)=>{
   if(index<0||index>=scenes.length||index===active)return;
   setActive(index);setLoading(true);setError("");
   try{await viewer.current?.setPanorama(scenes[index].panorama,{transition:{effect:"fade",speed:850,rotation:false}});setLoading(false)}
