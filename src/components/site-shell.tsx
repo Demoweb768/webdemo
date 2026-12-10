@@ -20,7 +20,7 @@ export function Header() {
     if (!menuOpen) return;
     event.preventDefault();
     setMenuOpen(false);
-    window.setTimeout(() => router.push(url), 380);
+    window.setTimeout(() => router.push(url), 620);
   };
   return (
     <header className={`site-header${menuOpen ? " menu-open" : ""}`}>
