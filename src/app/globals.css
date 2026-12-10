@@ -278,3 +278,17 @@
 .admin-footer{padding:28px 0;color:#929085;font-size:10px}
 @media(max-width:900px){.admin-shell{grid-template-columns:1fr}.admin-sidebar{position:relative;height:auto;min-height:0;padding:14px;display:flex;flex-direction:row;align-items:center;overflow-x:auto;gap:5px}.admin-brand{padding:8px 12px;min-width:145px;font-size:14px}.admin-brand span{font-size:7px}.admin-side-label,.admin-sidebar-bottom{display:none}.admin-sidebar>button{white-space:nowrap;padding:11px 10px;font-size:10px}.admin-main{padding:24px 18px}.admin-stat-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.admin-two-col,.admin-card-grid{grid-template-columns:1fr}.admin-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-fields{grid-template-columns:1fr}.admin-topbar h1{font-size:27px}.admin-welcome{padding:24px}.admin-welcome h2{font-size:28px}.admin-section-head{align-items:flex-start;flex-direction:column}.admin-gallery-grid .admin-panel{padding:9px}}
+
+.live-space-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.live-space-card{border-top:1px solid var(--line);padding-top:22px}
+.live-space-card img{width:100%;height:250px;object-fit:cover;margin-bottom:18px}
+.live-space-card h2{font:500 26px 'Playfair Display',Georgia,serif}
+.live-space-card p:not(.eyebrow){font-size:13px;color:var(--muted);line-height:1.8}
+.live-space-card small{font-size:10px;color:var(--muted)}
+.live-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.live-gallery-grid figure{margin:0;overflow:hidden;background:#eee9df}
+.live-gallery-grid img{display:block;width:100%;height:280px;object-fit:cover;transition:transform .7s var(--ease)}
+.live-gallery-grid figure:hover img{transform:scale(1.04)}
+.live-gallery-grid figcaption{padding:12px;font-size:11px;color:var(--muted)}
+@media(max-width:800px){.live-space-grid,.live-gallery-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:550px){.live-space-grid,.live-gallery-grid{grid-template-columns:1fr}.live-space-card img,.live-gallery-grid img{height:240px}}
