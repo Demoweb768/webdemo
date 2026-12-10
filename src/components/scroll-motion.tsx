@@ -16,20 +16,9 @@ export function ScrollMotion() {
     window.addEventListener("resize", updateProgress);
 
     const targets = [
-      ".inner-page > .eyebrow",
-      ".inner-page > h1",
-      ".inner-page > .lead",
-      ".inner-page > .editorial-grid",
-      ".inner-page > .enquiry-form",
-      ".inner-page > section",
-      ".editorial-grid > article",
-      ".enquiry-form > *",
-      ".site-footer > div",
-      ".site-footer > .copyright",
       ".intro > div",
       ".space-grid > .space-card",
       ".event-band > div",
-      ".closing-cta > *",
       ".hero-copy > *"
     ].join(",");
 
