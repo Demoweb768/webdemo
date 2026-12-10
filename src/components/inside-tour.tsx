@@ -19,7 +19,7 @@ export default function InsideTour({areas}:{areas:Area[]}){
   <div className="inside-tour-progress" aria-label={`Area ${active+1} of ${areas.length}`}>
    <span>{String(active+1).padStart(2,"0")}</span><div><i style={{width:`${((active+1)/areas.length)*100}%`}}/></div><span>{String(areas.length).padStart(2,"0")}</span>
   </div>
-  {areas.map((area,index)=><section className="inside-scene" id={"inside-area-"+index} data-inside-area={index} key={index} aria-label={area.title||`Tour area ${index+1}`}>
+  {areas.map((area,index)=><section className={"inside-scene"+(active===index?" is-active":"")} id={"inside-area-"+index} data-inside-area={index} key={index} aria-label={area.title||`Tour area ${index+1}`}>
    <div className="inside-scene-image" style={{backgroundImage:area.image_url?`url("${area.image_url}")`:undefined}} aria-hidden="true"/>
    <div className="inside-scene-shade"/>
    <div className="inside-scene-content">
