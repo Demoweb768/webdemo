@@ -752,3 +752,28 @@ p,li,label,small,nav a,button,input,select,textarea,
  .inside-360-frame:fullscreen .inside-360-fact small{display:none}
  .inside-360-fullscreen-next,.inside-360-frame:fullscreen .inside-360-fullscreen-next{right:14px;bottom:14px;padding:10px 12px}
 }
+
+
+/* Forward movement cue between 360-degree locations */
+.inside-360-frame.is-travelling::after{
+ content:"";position:absolute;inset:0;z-index:18;pointer-events:none;
+ background:radial-gradient(ellipse at center,transparent 12%,#10181218 42%,#101812a8 100%);
+ animation:inside-street-travel .95s cubic-bezier(.2,.75,.25,1) both;
+}
+.inside-360-frame.is-travelling .inside-360-viewer{
+ animation:inside-street-zoom .95s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes inside-street-travel{
+ 0%{opacity:0;transform:scale(.72)}
+ 28%{opacity:1;transform:scale(1.08)}
+ 72%{opacity:.9;transform:scale(1.24)}
+ 100%{opacity:0;transform:scale(1.55)}
+}
+@keyframes inside-street-zoom{
+ 0%{transform:scale(1)}
+ 45%{transform:scale(1.12)}
+ 100%{transform:scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+ .inside-360-frame.is-travelling::after,.inside-360-frame.is-travelling .inside-360-viewer{animation:none}
+}
