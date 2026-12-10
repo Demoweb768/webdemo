@@ -312,3 +312,9 @@ h1,h2,h3,h4,h5,h6,
 p,li,label,small,nav a,button,input,select,textarea,
 .site-footer,.lead,.hero-intro,.eyebrow,.text-link{font-family:var(--font-body)}
 .hero h1,.inner-page h1{font-family:var(--font-display)}
+
+/* Uploaded CMS image previews and editorial imagery */
+.admin-image-preview{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:8px 0 18px}
+.admin-image-preview img{display:block;width:min(100%,320px);max-height:190px;object-fit:cover;border:1px solid #e2ddd2}
+.admin-editor input[type=file],.admin-panel input[type=file]{max-width:100%;padding:10px;border:1px dashed #c9bea9;background:#f7f4ed;font:11px 'Manrope',sans-serif}
+.editorial-image{display:block;width:100%;max-height:280px;object-fit:cover;margin:0 0 20px}
