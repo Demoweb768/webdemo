@@ -1,33 +1,51 @@
 "use client";
-import {useEffect,useState} from "react";
+import {useEffect,useMemo,useRef,useState} from "react";
+import {Viewer} from "@photo-sphere-viewer/core";
 
-type Area={title?:string;body?:string;image_url?:string;fact_label?:string;fact_value?:string};
+type Area={title?:string;body?:string;image_url?:string;panorama_url?:string;fact_label?:string;fact_value?:string};
+const DEMO_PANORAMAS=[
+ "https://photo-sphere-viewer-data.netlify.app/assets/artist-workshop.jpg",
+ "https://photo-sphere-viewer-data.netlify.app/assets/sphere.jpg",
+ "https://photo-sphere-viewer-data.netlify.app/assets/tour/key-biscayne-1.jpg",
+ "https://photo-sphere-viewer-data.netlify.app/assets/sphere-test.jpg"
+];
 export default function InsideTour({areas}:{areas:Area[]}){
+ const host=useRef<HTMLDivElement|null>(null);
+ const viewer=useRef<any>(null);
  const [active,setActive]=useState(0);
+ const [loading,setLoading]=useState(true);
+ const [error,setError]=useState("");
+ const scenes=useMemo(()=>areas.map((area,index)=>({...area,panorama:area.panorama_url||DEMO_PANORAMAS[index%DEMO_PANORAMAS.length]})),[areas]);
  useEffect(()=>{
-  const nodes=Array.from(document.querySelectorAll<HTMLElement>("[data-inside-area]"));
-  if(!nodes.length)return;
-  const observer=new IntersectionObserver(entries=>{
-   const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-   if(visible)setActive(Number((visible.target as HTMLElement).dataset.insideArea)||0);
-  },{threshold:[0.25,0.45,0.65],rootMargin:"-12% 0px -12% 0px"});
-  nodes.forEach(node=>observer.observe(node));
-  return()=>observer.disconnect();
- },[areas.length]);
- const goTo=(index:number)=>document.getElementById("inside-area-"+index)?.scrollIntoView({behavior:"smooth",block:"start"});
- return <div className="inside-tour">
-  <div className="inside-tour-progress" aria-label={`Area ${active+1} of ${areas.length}`}>
-   <span>{String(active+1).padStart(2,"0")}</span><div><i style={{width:`${((active+1)/areas.length)*100}%`}}/></div><span>{String(areas.length).padStart(2,"0")}</span>
+  if(!host.current||!scenes.length)return;
+  let cancelled=false;
+  setLoading(true);setError("");
+  try{
+   const instance=new Viewer({container:host.current,panorama:scenes[0].panorama,navbar:["zoom","move","fullscreen"],defaultZoomLvl:0,minFov:35,maxFov:100,mousemove:true,mousewheel:true,touchmoveTwoFingers:false,moveInertia:true,loadingTxt:"Preparing your 360° view…",lang:{loading:"Preparing your 360° view…"}});
+   viewer.current=instance;
+   instance.addEventListener("ready",()=>{if(!cancelled)setLoading(false)});
+   instance.addEventListener("panorama-error",()=>{if(!cancelled){setLoading(false);setError("This panorama could not be loaded. Upload a valid 360° equirectangular image in the admin panel.")}});
+  }catch(e){setError("The 360° viewer could not be started in this browser.");setLoading(false)}
+  return()=>{cancelled=true;viewer.current?.destroy();viewer.current=null};
+ },[scenes]);
+ const choose=async(index:number)=>{
+  if(index<0||index>=scenes.length||index===active)return;
+  setActive(index);setLoading(true);setError("");
+  try{await viewer.current?.setPanorama(scenes[index].panorama,{transition:{effect:"fade",duration:850}});setLoading(false)}
+  catch(e){setLoading(false);setError("This sample panorama is temporarily unavailable. Try another area or upload your own panorama.")}
+ };
+ const current=scenes[active];
+ return <section className="inside-360-tour" aria-label="Interactive 360 degree venue tour">
+  <div className="inside-360-heading"><div><p className="eyebrow">EXPLORE IN EVERY DIRECTION</p><h2>Look around. You're inside.</h2><p>Drag to look around the space. Use the area selector to move through the venue.</p></div><div className="inside-360-count"><strong>{String(active+1).padStart(2,"0")}</strong><span>/ {String(scenes.length).padStart(2,"0")}</span></div></div>
+  <div className="inside-360-frame">
+   <div className="inside-360-viewer" ref={host}/>
+   {loading&&<div className="inside-360-loading"><span className="inside-360-spinner"/><span>Loading 360° experience</span></div>}
+   {error&&<div className="inside-360-error">{error}</div>}
+   <div className="inside-360-topline"><span>360° PANORAMIC VIEW</span><span>DRAG TO EXPLORE</span></div>
+   <aside className="inside-360-fact"><span>{current?.fact_label||"AREA HIGHLIGHT"}</span><strong>{current?.fact_value||"Add area details in the admin panel"}</strong><small>Sample demonstration content — replace with verified venue information.</small></aside>
   </div>
-  {areas.map((area,index)=><section className={"inside-scene"+(active===index?" is-active":"")} id={"inside-area-"+index} data-inside-area={index} key={index} aria-label={area.title||`Tour area ${index+1}`}>
-   <div className="inside-scene-image" style={{backgroundImage:area.image_url?`url("${area.image_url}")`:undefined}} aria-hidden="true"/>
-   <div className="inside-scene-shade"/>
-   <div className="inside-scene-content">
-    <div className="inside-scene-copy"><p className="eyebrow">INSIDE THE AUDITORIUM <span> / {String(index+1).padStart(2,"0")}</span></p><h2>{area.title||`Area ${index+1}`}</h2><p>{area.body}</p></div>
-    {(area.fact_label||area.fact_value)&&<aside className="inside-fact-card"><span>{area.fact_label||"AREA DETAILS"}</span><strong>{area.fact_value}</strong><small>Illustrative demo information</small></aside>}
-   </div>
-   <div className="inside-scene-bottom"><span>SCROLL TO CONTINUE</span><span>{String(index+1).padStart(2,"0")} — {String(areas.length).padStart(2,"0")}</span></div>
-   {index<areas.length-1&&<button className="inside-next" type="button" onClick={()=>goTo(index+1)} aria-label={`Continue to ${areas[index+1]?.title||"next area"}`}>Next area <span>↓</span></button>}
-  </section>)}
- </div>;
+  <div className="inside-360-description"><div><p className="eyebrow">CURRENT LOCATION</p><h3>{current?.title||"Venue area"}</h3><p>{current?.body||"Explore this area in a fully interactive panoramic view."}</p></div><div className="inside-360-controls"><button type="button" className="inside-360-step" disabled={active===0} onClick={()=>choose(active-1)}>← Previous</button><button type="button" className="inside-360-step inside-360-step--next" disabled={active===scenes.length-1} onClick={()=>choose(active+1)}>Next area <span>→</span></button></div></div>
+  <nav className="inside-360-locations" aria-label="Choose a tour location">{scenes.map((scene,index)=><button key={index} type="button" className={active===index?"is-active":""} onClick={()=>choose(index)} aria-current={active===index?"step":undefined}><span>{String(index+1).padStart(2,"0")}</span>{scene.title||`Area ${index+1}`}</button>)}</nav>
+  <p className="inside-360-note">Sample 360° panoramas are used for this demo. Upload photographs of the actual venue to create a true virtual walkthrough.</p>
+ </section>;
 }
