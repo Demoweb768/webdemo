@@ -130,3 +130,61 @@
 @media (prefers-reduced-motion:reduce) {
   .mobile-menu, .mobile-menu-backdrop, .mobile-menu > a, .mobile-menu-cta, .menu-toggle span { transition:none !important; }
 }
+
+
+/* Inner-page entrance motion: starts with the route render, not after JS observation */
+@keyframes innerPageRise {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes innerTextRise {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.inner-page > .eyebrow,
+.inner-page > h1,
+.inner-page > .lead,
+.inner-page > .editorial-grid,
+.inner-page > .enquiry-form,
+.inner-page > section {
+  animation: innerPageRise .9s var(--ease) both;
+}
+.inner-page > .eyebrow { animation-delay: 70ms; }
+.inner-page > h1 { animation-delay: 150ms; }
+.inner-page > .lead { animation-delay: 260ms; }
+.inner-page > .editorial-grid,
+.inner-page > .enquiry-form { animation-delay: 390ms; }
+.inner-page > section { animation-delay: 520ms; }
+.editorial-grid > article {
+  animation: innerTextRise .78s var(--ease) both;
+}
+.editorial-grid > article:nth-child(1) { animation-delay: 480ms; }
+.editorial-grid > article:nth-child(2) { animation-delay: 590ms; }
+.editorial-grid > article:nth-child(3) { animation-delay: 700ms; }
+.editorial-grid article > span,
+.editorial-grid article > h2,
+.editorial-grid article > p {
+  animation: innerTextRise .7s var(--ease) both;
+}
+.editorial-grid article > span { animation-delay: 540ms; }
+.editorial-grid article > h2 { animation-delay: 620ms; }
+.editorial-grid article > p { animation-delay: 700ms; }
+.enquiry-form > * {
+  animation: innerTextRise .7s var(--ease) both;
+  animation-delay: 560ms;
+}
+.inner-page .closing-cta > * {
+  animation: innerTextRise .75s var(--ease) both;
+}
+.inner-page .closing-cta > :nth-child(1) { animation-delay: 560ms; }
+.inner-page .closing-cta > :nth-child(2) { animation-delay: 660ms; }
+.inner-page .closing-cta > :nth-child(3) { animation-delay: 760ms; }
+@media (prefers-reduced-motion: reduce) {
+  .inner-page > *,
+  .editorial-grid > article,
+  .editorial-grid article > *,
+  .enquiry-form > *,
+  .inner-page .closing-cta > * {
+    animation: none !important;
+  }
+}
