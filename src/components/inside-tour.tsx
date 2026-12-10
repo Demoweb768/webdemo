@@ -14,7 +14,8 @@ export default function InsideTour({areas}:{areas:Area[]}){
  const [isFullscreen,setIsFullscreen]=useState(false);
  const viewer=useRef<any>(null);
  const [active,setActive]=useState(0);
- const [loading,setLoading]=useState(true);\n const [isTravelling,setIsTravelling]=useState(false);
+ const [loading,setLoading]=useState(true);
+ const [isTravelling,setIsTravelling]=useState(false);
  const [error,setError]=useState("");
  const scenes=useMemo(()=>areas.map((area,index)=>({...area,panorama:area.panorama_url||DEMO_PANORAMAS[index%DEMO_PANORAMAS.length]})),[areas]);
  useEffect(()=>{
