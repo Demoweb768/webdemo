@@ -6,7 +6,7 @@ type Area={title?:string;body?:string;image_url?:string;panorama_url?:string;fac
 const DEMO_PANORAMAS=[
  "https://photo-sphere-viewer-data.netlify.app/assets/artist-workshop.jpg",
  "https://photo-sphere-viewer-data.netlify.app/assets/sphere.jpg",
- "https://photo-sphere-viewer-data.netlify.app/assets/tour/key-biscayne-1.jpg",
+ "https://photo-sphere-viewer-data.netlify.app/assets/sphere-test.jpg",
  "https://photo-sphere-viewer-data.netlify.app/assets/sphere-test.jpg"
 ];
 export default function InsideTour({areas}:{areas:Area[]}){
