@@ -188,3 +188,18 @@
     animation: none !important;
   }
 }
+
+
+/* Route-to-route slide transition */
+@keyframes routeSlideIn {
+  from { opacity: 0; transform: translate3d(22px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.route-transition {
+  min-height: 100%;
+  animation: routeSlideIn .58s cubic-bezier(.22,.68,0,1) both;
+  will-change: opacity, transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-transition { animation: none !important; }
+}
