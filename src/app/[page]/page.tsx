@@ -19,6 +19,6 @@ export default async function ContentPage({params}:{params:Promise<{page:string}
  return <><Header/><main className="inner-page"><p className="eyebrow">{content.eyebrow}</p><h1>{content.title}</h1><p className="lead">{content.intro}</p>
  {page==="halls"&&<div className="live-space-grid">{(spaces||[]).map((s:any)=><article className="live-space-card" key={s.id}>{s.image_url&&<img src={s.image_url} alt={s.name}/>}<p className="eyebrow">{s.capacity} GUEST CAPACITY</p><h2>{s.name}</h2><p>{s.description}</p>{s.features?.length>0&&<small>{s.features.join(" · ")}</small>}</article>)}</div>}
  {page==="gallery"&&<div className="live-gallery-grid">{(images||[]).map((g:any)=><figure key={g.id}><img src={g.image_url} alt={g.alt_text||g.title}/><figcaption>{g.title}</figcaption></figure>)}</div>}
- {sections.length>0&&<div className="editorial-grid">{sections.map((s:any,i:number)=><article key={s.title||i}><span>{String(i+1).padStart(2,"0")}</span><h2>{s.title}</h2><p>{s.body}</p></article>)}</div>}
+ {sections.length>0&&<div className="editorial-grid">{sections.map((s:any,i:number)=><article key={s.title||i}>{s.image_url&&<img className="editorial-image" src={s.image_url} alt={s.title||"Venue section"}/>}<span>{String(i+1).padStart(2,"0")}</span><h2>{s.title}</h2><p>{s.body}</p></article>)}</div>}
  <section className="closing-cta"><p className="eyebrow">YOUR OCCASION STARTS HERE</p><h2>{content.closing_title}</h2><Link className="button button-gold" href="/availability">Make an enquiry ↗</Link></section></main><Footer/></>
 }
