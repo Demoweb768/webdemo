@@ -52,10 +52,10 @@ export function ScrollMotion() {
       { threshold: 0.14, rootMargin: "0px 0px -7% 0px" }
     );
 
-    reveal(".intro", "> div");
+    reveal(".intro", ":scope > div");
     reveal(".space-grid", ".space-card");
-    reveal(".event-band", "> div");
-    reveal(".closing-cta", "> *");
+    reveal(".event-band", ":scope > div");
+    reveal(".closing-cta", ":scope > *");
     reveal(".editorial-grid", "article");
     reveal(".inner-page", "h1, .lead, .editorial-grid, .enquiry-form");
     document.querySelectorAll<HTMLElement>(".hero-copy > *").forEach((el, index) => {
