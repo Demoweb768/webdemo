@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
 const publicDb=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!);
 
-const links = [["Home","/"],["About","/about"],["Our Halls","/halls"],["Events","/events"],["Facilities","/facilities"],["Gallery","/gallery"],["Packages","/packages"],["Availability","/availability"],["Contact","/contact"],["FAQ","/faq"]];
+const links = [["Home","/"],["About","/about"],["Our Halls","/halls"],["Inside","/inside"],["Events","/events"],["Facilities","/facilities"],["Gallery","/gallery"],["Packages","/packages"],["Availability","/availability"],["Contact","/contact"],["FAQ","/faq"]];
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
