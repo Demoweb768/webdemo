@@ -672,3 +672,59 @@ p,li,label,small,nav a,button,input,select,textarea,
 /* Keep the tour flush with the full-bleed inner-page layout */
 .inner-page .inside-tour{width:100%;margin:18px 0 72px}
 @media(max-width:700px){.inner-page .inside-tour{width:100%;margin:12px 0 55px}}
+
+
+@import url("https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5/index.css");
+/* True interactive 360 degree auditorium tour */
+.inside-360-tour{width:100%;margin:12px 0 72px;background:#18231c;color:#f5f2eb;padding:clamp(28px,5vw,76px) clamp(22px,7vw,110px) 38px}
+.inside-360-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;max-width:1500px;margin:0 auto 28px}
+.inside-360-heading h2{font:500 clamp(38px,5vw,66px)/1.02 var(--font-display);margin:12px 0}
+.inside-360-heading>div:first-child>p:last-child{color:#c8cdc5;font-size:13px;line-height:1.8;max-width:560px}
+.inside-360-count{display:flex;align-items:baseline;gap:6px;white-space:nowrap;color:#d3bc91}
+.inside-360-count strong{font:500 48px var(--font-display)}
+.inside-360-count span{font-size:11px;letter-spacing:.12em;color:#aeb5aa}
+.inside-360-frame{height:min(68vw,680px);min-height:420px;position:relative;overflow:hidden;background:#101711;border:1px solid #ffffff24;box-shadow:0 24px 70px #0003}
+.inside-360-viewer{position:absolute;inset:0;width:100%;height:100%}
+.inside-360-viewer .psv-container{background:#101711}
+.inside-360-viewer .psv-navbar{background:linear-gradient(0deg,#101711df,#10171170);border-top:1px solid #ffffff20}
+.inside-360-viewer .psv-button{color:#f5f2eb}
+.inside-360-viewer .psv-button:hover{color:#d4b98a}
+.inside-360-topline{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;z-index:4;pointer-events:none;color:#fff;font-size:8px;letter-spacing:.2em;text-shadow:0 1px 8px #000}
+.inside-360-fact{position:absolute;right:22px;bottom:76px;z-index:4;width:min(290px,42%);padding:19px 20px;background:#1d3028d9;border:1px solid #ffffff45;backdrop-filter:blur(16px);pointer-events:none;box-shadow:0 12px 34px #0003}
+.inside-360-fact span{display:block;color:#d4ba8d;font-size:8px;letter-spacing:.18em;margin-bottom:9px}
+.inside-360-fact strong{display:block;color:#fff;font:500 24px/1.15 var(--font-display)}
+.inside-360-fact small{display:block;margin-top:10px;color:#cbd0c8;font-size:8px;line-height:1.55}
+.inside-360-loading{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:#101711c9;color:#f5f2eb;font-size:10px;letter-spacing:.14em;pointer-events:none}
+.inside-360-spinner{width:27px;height:27px;border:1px solid #ffffff45;border-top-color:#d4ba8d;border-radius:50%;animation:insideSpin .8s linear infinite}
+@keyframes insideSpin{to{transform:rotate(360deg)}}
+.inside-360-error{position:absolute;z-index:6;left:20px;right:20px;top:70px;padding:14px 18px;background:#452d29e8;color:#fff;font-size:11px;line-height:1.6}
+.inside-360-description{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:30px 0 25px;border-bottom:1px solid #ffffff2b}
+.inside-360-description h3{font:500 34px var(--font-display);margin:7px 0}
+.inside-360-description p:last-child{max-width:680px;color:#c8cdc5;font-size:12px;line-height:1.8;margin:0}
+.inside-360-description .eyebrow{font-size:8px;margin:0}
+.inside-360-controls{display:flex;gap:10px;flex-shrink:0}
+.inside-360-step{padding:13px 16px;border:1px solid #ffffff55;background:transparent;color:#f5f2eb;font:10px var(--font-body);cursor:pointer}
+.inside-360-step--next{background:#c4a577;border-color:#c4a577;color:#18231c}
+.inside-360-step:disabled{opacity:.35;cursor:not-allowed}
+.inside-360-locations{display:flex;gap:0;overflow-x:auto;border-bottom:1px solid #ffffff2b;scrollbar-width:thin}
+.inside-360-locations button{display:flex;align-items:center;gap:12px;flex:1;min-width:max-content;padding:19px 18px;border:0;border-bottom:2px solid transparent;background:transparent;color:#c5c9c1;text-align:left;font:11px var(--font-body);cursor:pointer}
+.inside-360-locations button span{color:#b99a68;font-size:9px}
+.inside-360-locations button.is-active{border-bottom-color:#c4a577;color:#fff;background:#ffffff08}
+.inside-360-note{color:#9fa89e;font-size:9px;line-height:1.7;margin:17px 0 0}
+@media(max-width:700px){
+ .inside-360-tour{padding:34px 5% 28px;margin:8px 0 48px}
+ .inside-360-heading{align-items:start}
+ .inside-360-heading h2{font-size:42px}
+ .inside-360-heading>div:first-child>p:last-child{font-size:11px}
+ .inside-360-count strong{font-size:36px}
+ .inside-360-frame{height:68svh;min-height:430px}
+ .inside-360-topline{top:13px;left:13px;right:13px;font-size:7px}
+ .inside-360-fact{right:12px;bottom:65px;width:min(245px,72%);padding:14px}
+ .inside-360-fact strong{font-size:21px}
+ .inside-360-description{align-items:flex-start;flex-direction:column;gap:20px}
+ .inside-360-description h3{font-size:30px}
+ .inside-360-controls{width:100%}
+ .inside-360-step{flex:1}
+ .inside-360-locations button{padding:16px 13px}
+}
+@media(prefers-reduced-motion:reduce){.inside-360-spinner{animation:none}}
