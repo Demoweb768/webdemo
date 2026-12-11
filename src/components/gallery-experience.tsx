@@ -1,0 +1,35 @@
+"use client";
+import {useEffect,useState} from "react";
+
+type GalleryImage={id:string;image_url:string;title?:string|null;alt_text?:string|null};
+export default function GalleryExperience({images}:{images:GalleryImage[]}){
+ const [active,setActive]=useState<number|null>(null);
+ const close=()=>setActive(null);
+ const previous=()=>setActive(i=>i===null?null:(i-1+images.length)%images.length);
+ const next=()=>setActive(i=>i===null?null:(i+1)%images.length);
+ useEffect(()=>{
+  if(active===null)return;
+  const onKey=(event:KeyboardEvent)=>{if(event.key==="Escape")close();if(event.key==="ArrowLeft")previous();if(event.key==="ArrowRight")next()};
+  document.addEventListener("keydown",onKey);
+  const old=document.body.style.overflow;document.body.style.overflow="hidden";
+  return()=>{document.removeEventListener("keydown",onKey);document.body.style.overflow=old};
+ },[active,images.length]);
+ return <>
+  <section className="lux-gallery" aria-label="Venue photo gallery">
+   <div className="lux-gallery__intro"><span>THE VENUE, IN DETAIL</span><p>A closer look at the spaces and moments that make every gathering special.</p></div>
+   <div className="lux-gallery__grid">
+    {images.map((item,index)=><button type="button" className="lux-gallery__item" key={item.id} onClick={()=>setActive(index)} aria-label={"Open image "+(index+1)+": "+(item.title||"Venue photograph")}>
+      <span className="lux-gallery__image-wrap"><img src={item.image_url} alt={item.alt_text||item.title||"Venue photograph"} loading="lazy"/><span className="lux-gallery__view">VIEW PHOTOGRAPH ↗</span></span>
+      <span className="lux-gallery__caption"><small>{String(index+1).padStart(2,"0")} / {String(images.length).padStart(2,"0")}</small><strong>{item.title||"A moment at the venue"}</strong></span>
+    </button>)}
+   </div>
+   {images.length===0&&<p className="lux-gallery__empty">Our gallery is being prepared. Please visit again soon.</p>}
+  </section>
+  {active!==null&&images[active]&&<div className="lux-lightbox" role="dialog" aria-modal="true" aria-label="Gallery image preview" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}>
+    <button type="button" className="lux-lightbox__close" onClick={close} aria-label="Close preview">×</button>
+    <button type="button" className="lux-lightbox__nav lux-lightbox__prev" onClick={previous} aria-label="Previous image">‹</button>
+    <figure className="lux-lightbox__figure"><img src={images[active].image_url} alt={images[active].alt_text||images[active].title||"Venue photograph"}/><figcaption><small>{String(active+1).padStart(2,"0")} / {String(images.length).padStart(2,"0")}</small><strong>{images[active].title||"A moment at the venue"}</strong></figcaption></figure>
+    <button type="button" className="lux-lightbox__nav lux-lightbox__next" onClick={next} aria-label="Next image">›</button>
+   </div>}
+ </>;
+}
