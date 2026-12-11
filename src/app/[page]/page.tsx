@@ -15,7 +15,7 @@ export default async function ContentPage({params}:{params:Promise<{page:string}
   page==="halls"?db.from("venue_spaces").select("*").eq("is_active",true).order("sort_order") : Promise.resolve({data:[]}),
   page==="gallery"?db.from("gallery_images").select("*").eq("is_active",true).order("sort_order") : Promise.resolve({data:[]})
  ]);
- if(!content)return <><Header/><main className="inner-page"><p className="eyebrow">CONTENT COMING SOON</p><h1>This page is being prepared.</h1></main><Footer/></>;
+ if(!content)return <><Header/><main className="inner-page route-transition"><p className="eyebrow">CONTENT COMING SOON</p><h1>This page is being prepared.</h1></main><Footer/></>;
  const sections=Array.isArray(content.sections)?content.sections:[];
  if(page==="inside")return <InsideTour areas={sections}/>;
  const stickyCopy=page==="halls"?{eyebrow:"SPACES THAT INSPIRE",title:"A setting for every kind of gathering.",body:"Explore thoughtfully arranged spaces designed to bring people together."}:{eyebrow:"OUR STORY",title:"A beautiful backdrop for meaningful moments.",body:"Discover a welcoming setting for celebrations, connections and occasions worth remembering."};
