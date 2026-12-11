@@ -830,6 +830,32 @@ body:has(.inside-360-fullpage) #__next{height:100%}
 }
 
 
+
+/* Hide the panorama viewer's dark toolbar; use clean on-screen tour controls instead. */
+.inside-360-fullpage .psv-navbar,
+.inside-360-fullpage .psv-panel,
+.inside-360-fullpage .psv-panel-container{display:none!important}
+.inside-360-step-controls{
+ display:flex;justify-content:flex-end;align-items:center;gap:10px;
+ margin:0 0 17px;pointer-events:auto;
+}
+.inside-360-step-controls .inside-360-step{
+ min-width:112px;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+ padding:12px 16px;border:1px solid #ffffff70;
+ background:rgba(15,25,19,.58);color:#fff;
+ backdrop-filter:blur(12px);font:600 10px 'Manrope',sans-serif;
+ letter-spacing:.08em;cursor:pointer;
+}
+.inside-360-step-controls .inside-360-step--next{
+ border-color:#c4a577;background:#c4a577;color:#172019;
+}
+.inside-360-step-controls .inside-360-step:disabled{opacity:.35;cursor:not-allowed}
+.inside-360-step-controls .inside-360-step:not(:disabled):hover{transform:translateY(-2px)}
+@media(max-width:700px){
+ .inside-360-step-controls{justify-content:space-between;gap:8px;margin:0 0 10px}
+ .inside-360-step-controls .inside-360-step{min-width:0;flex:1;padding:11px 12px;font-size:9px}
+}
+
 /* Keep the main website navigation available over the full-screen 360° tour. */
 .inside-360-fullpage .site-header{
  position:absolute;top:0;left:0;right:0;z-index:60;height:88px;min-height:88px;
