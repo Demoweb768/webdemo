@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
+import {createPortal} from "react-dom";
 
 type GalleryImage={id:string;image_url:string;title?:string|null;alt_text?:string|null};
 export default function GalleryExperience({images}:{images:GalleryImage[]}){
@@ -28,7 +29,7 @@ export default function GalleryExperience({images}:{images:GalleryImage[]}){
    </div>
    {images.length===0&&<p className="lux-gallery__empty">Our gallery is being prepared. Please visit again soon.</p>}
   </section>
-  {active!==null&&images[active]&&<div className="lux-lightbox" role="dialog" aria-modal="true" aria-label="Gallery image preview" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}>
+  {active!==null&&images[active]&&typeof document!=="undefined"&&createPortal(<div className="lux-lightbox" role="dialog" aria-modal="true" aria-label="Gallery image preview" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}>
     <button type="button" className="lux-lightbox__close" onClick={close} aria-label="Close preview">×</button>
     <button type="button" className="lux-lightbox__nav lux-lightbox__prev" onClick={previous} aria-label="Previous image">‹</button>
     <figure className="lux-lightbox__figure" key={images[active].id}>
@@ -37,6 +38,6 @@ export default function GalleryExperience({images}:{images:GalleryImage[]}){
       <figcaption><small>{String(active+1).padStart(2,"0")} / {String(images.length).padStart(2,"0")}</small><strong>{images[active].title||"A moment at the venue"}</strong></figcaption>
     </figure>
     <button type="button" className="lux-lightbox__nav lux-lightbox__next" onClick={next} aria-label="Next image">›</button>
-   </div>}
+   </div>,document.body)}
  </>;
 }
