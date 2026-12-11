@@ -2,13 +2,13 @@
 
 import { useEffect, useRef } from "react";
 
-type Space = { id: string; name: string; capacity: number | string; description: string; features: string[] };
+type Space = { id: string; name: string; capacity: number | string; description: string; features: string[] };\ntype JourneySettings = { image_url?: string; zoom_x?: number; zoom_y?: number };
 
-const frontImage = "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Beijing_Yanqi_Lake_International_Convention_and_Exhibition_Center_%2820201009123651%29.jpg/1200px-Beijing_Yanqi_Lake_International_Convention_and_Exhibition_Center_%2820201009123651%29.jpg";
+const defaultFrontImage = "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Beijing_Yanqi_Lake_International_Convention_and_Exhibition_Center_%2820201009123651%29.jpg/1200px-Beijing_Yanqi_Lake_International_Convention_and_Exhibition_Center_%2820201009123651%29.jpg";
 const entranceImage = frontImage;
 const interiorImage = "https://i.pinimg.com/originals/aa/be/f5/aabef5ca65dd8b9f9cab2caa9a73dd76.jpg";
 
-export default function HallsJourney({ spaces }: { spaces: Space[] }) {
+export default function HallsJourney({ spaces, journeySettings }: { spaces: Space[]; journeySettings?: JourneySettings }) {\n  const frontImage = journeySettings?.image_url || defaultFrontImage;\n  const zoomX = Math.min(100, Math.max(0, Number(journeySettings?.zoom_x ?? 50)));\n  const zoomY = Math.min(100, Math.max(0, Number(journeySettings?.zoom_y ?? 58)));
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -87,7 +87,7 @@ export default function HallsJourney({ spaces }: { spaces: Space[] }) {
     <section ref={sectionRef} className="halls-journey" aria-label="A journey inside the auditorium">
       <div className="halls-journey__stage">
         <div className="halls-journey__interior" style={{ backgroundImage: `url("${interiorImage}")` }} />
-        <div className="halls-journey__front" style={{ backgroundImage: `url("${frontImage}")` }} />
+        <div className="halls-journey__front" style={{ backgroundImage: `url("${frontImage}")`, transformOrigin: `${zoomX}% ${zoomY}%` }} />
         <div className="halls-journey__door halls-journey__door--left" aria-hidden="true" />
         <div className="halls-journey__door halls-journey__door--right" aria-hidden="true" />
         <div className="halls-journey__vignette" />
