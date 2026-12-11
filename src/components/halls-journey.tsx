@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 
 type Space = { id: string; name: string; capacity: number | string; description: string; features: string[] };
 
-const entranceImage = "https://architizer-prod.imgix.net/media/mediadata/uploads/1652277285430Auditorium_of_Ankang_Middle_School-06.jpg?auto=format%2Ccompress&cs=strip&q=82&w=2200";
+const frontImage = "https://aging-conference.westlake.edu.cn/images/Yungu3-30.jpg";
+const entranceImage = "https://p0.itc.cn/q_70/images03/20211210/ddb951efe1e74418b5c6bb86880a6668.jpeg";
 const interiorImage = "https://i.pinimg.com/originals/aa/be/f5/aabef5ca65dd8b9f9cab2caa9a73dd76.jpg";
 
 export default function HallsJourney({ spaces }: { spaces: Space[] }) {
@@ -16,8 +17,11 @@ export default function HallsJourney({ spaces }: { spaces: Space[] }) {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) {
       section.style.setProperty("--journey-progress", "1");
-      section.style.setProperty("--entrance-scale", "2.75");
+      section.style.setProperty("--front-scale", "2.6");
+      section.style.setProperty("--front-opacity", "0");
+      section.style.setProperty("--entrance-scale", "1.8");
       section.style.setProperty("--entrance-opacity", "0");
+      section.style.setProperty("--door-opacity", "0");
       section.style.setProperty("--interior-opacity", "1");
       section.style.setProperty("--interior-scale", "0.88");
       section.style.setProperty("--left-door-angle", "-104deg");
@@ -39,15 +43,22 @@ export default function HallsJourney({ spaces }: { spaces: Space[] }) {
       const progress = Math.min(1, Math.max(0, -rect.top / distance));
       section.style.setProperty("--journey-progress", progress.toFixed(4));
       const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-      const entranceFade = clamp01((progress - 0.48) * 4.2);
-      const doorOpen = clamp01((progress - 0.43) * 3.1);
+      const frontFade = clamp01((progress - 0.18) * 4.2);
+      const entranceIn = clamp01((progress - 0.16) * 4.5);
+      const entranceOut = clamp01((progress - 0.64) * 4.2);
+      const entranceFade = entranceIn * (1 - entranceOut);
+      const doorOpen = clamp01((progress - 0.57) * 3.6);
+      const doorOpacity = clamp01((progress - 0.48) * 8) * (1 - clamp01((progress - 0.78) * 5));
       const introFade = clamp01((progress - 0.25) * 4);
       const insideFade = clamp01((progress - 0.62) * 4) * (1 - clamp01((progress - 0.81) * 14.3));
       const detailsFade = clamp01((progress - 0.88) * 8.33);
-      section.style.setProperty("--entrance-scale", (1 + progress * 1.75).toFixed(3));
-      section.style.setProperty("--entrance-opacity", (1 - entranceFade).toFixed(3));
-      section.style.setProperty("--interior-opacity", clamp01((progress - 0.46) * 3.8).toFixed(3));
-      section.style.setProperty("--interior-scale", (1.18 - clamp01((progress - 0.5) * 0.65) * 0.3).toFixed(3));
+      section.style.setProperty("--front-scale", (1 + clamp01(progress / 0.58) * 1.65).toFixed(3));
+      section.style.setProperty("--front-opacity", (1 - frontFade).toFixed(3));
+      section.style.setProperty("--entrance-scale", (1.08 + clamp01((progress - 0.16) / 0.52) * 0.78).toFixed(3));
+      section.style.setProperty("--entrance-opacity", entranceFade.toFixed(3));
+      section.style.setProperty("--door-opacity", doorOpacity.toFixed(3));
+      section.style.setProperty("--interior-opacity", clamp01((progress - 0.69) * 4.2).toFixed(3));
+      section.style.setProperty("--interior-scale", (1.18 - clamp01((progress - 0.72) * 0.65) * 0.3).toFixed(3));
       section.style.setProperty("--left-door-angle", (-doorOpen * 104).toFixed(2) + "deg");
       section.style.setProperty("--right-door-angle", (doorOpen * 104).toFixed(2) + "deg");
       section.style.setProperty("--vignette-opacity", (1 - clamp01((progress - 0.58) * 2.2) * 0.9).toFixed(3));
@@ -77,6 +88,7 @@ export default function HallsJourney({ spaces }: { spaces: Space[] }) {
       <div className="halls-journey__stage">
         <div className="halls-journey__interior" style={{ backgroundImage: `url("${interiorImage}")` }} />
         <div className="halls-journey__entrance" style={{ backgroundImage: `url("${entranceImage}")` }} />
+        <div className="halls-journey__front" style={{ backgroundImage: `url("${frontImage}")` }} />
         <div className="halls-journey__door halls-journey__door--left" aria-hidden="true" />
         <div className="halls-journey__door halls-journey__door--right" aria-hidden="true" />
         <div className="halls-journey__vignette" />
