@@ -9,7 +9,7 @@ export default function GalleryExperience({images}:{images:GalleryImage[]}){
  const next=()=>setActive(i=>i===null?null:(i+1)%images.length);
  useEffect(()=>{
   if(active===null)return;
-  const onKey=(event:KeyboardEvent)=>{if(event.key==="Escape")close();if(event.key==="ArrowLeft")previous();if(event.key==="ArrowRight")next()};
+  const onKey=(event:KeyboardEvent)=>{if(event.key==="Escape")setActive(null);if(event.key==="ArrowLeft")setActive(i=>i===null?null:(i-1+images.length)%images.length);if(event.key==="ArrowRight")setActive(i=>i===null?null:(i+1)%images.length)};
   document.addEventListener("keydown",onKey);
   const old=document.body.style.overflow;document.body.style.overflow="hidden";
   return()=>{document.removeEventListener("keydown",onKey);document.body.style.overflow=old};
