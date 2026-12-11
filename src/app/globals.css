@@ -1497,3 +1497,26 @@ body{background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased
 @media(prefers-reduced-motion:reduce){
   .halls-journey__front{display:none}
 }
+
+
+/* Halls journey: keep one real exterior photograph through the entire approach. */
+.halls-journey__entrance{display:none!important}
+.halls-journey__front{
+  z-index:3;
+  background-position:center 58%;
+  transform-origin:50% 58%;
+  filter:saturate(.9) contrast(1.02);
+}
+.halls-journey__door{
+  width:50.5%;
+  top:0;
+  bottom:0;
+  background:
+    linear-gradient(90deg,#171b17f2,#3a3026e8 18%,#211c17f5 92%),
+    repeating-linear-gradient(90deg,#ffffff0b 0 2px,transparent 2px 68px);
+}
+.halls-journey__door--left{left:0}
+.halls-journey__door--right{right:0}
+@media(max-width:700px){
+  .halls-journey__front{background-position:center 58%}
+}
