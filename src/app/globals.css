@@ -1520,3 +1520,8 @@ body{background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased
 @media(max-width:700px){
   .halls-journey__front{background-position:center 58%}
 }
+
+.admin-zoom-preview{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid #c9c1b2;border-radius:8px;cursor:crosshair;background:#181b18;margin:14px 0}
+.admin-zoom-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.admin-zoom-marker{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border:2px solid #f5d58b;border-radius:50%;background:#153c2cbb;color:#fff;font-size:26px;line-height:32px;text-align:center;box-shadow:0 0 0 5px #f5d58b55;pointer-events:none}
+.admin-help{font-size:13px;color:#81796c}
