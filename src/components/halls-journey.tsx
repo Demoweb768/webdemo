@@ -42,8 +42,8 @@ export default function HallsJourney({ spaces }: { spaces: Space[] }) {
       const entranceFade = clamp01((progress - 0.48) * 4.2);
       const doorOpen = clamp01((progress - 0.43) * 3.1);
       const introFade = clamp01((progress - 0.25) * 4);
-      const insideFade = clamp01((progress - 0.62) * 4);
-      const detailsFade = clamp01((progress - 0.76) * 5);
+      const insideFade = clamp01((progress - 0.62) * 4) * (1 - clamp01((progress - 0.81) * 14.3));
+      const detailsFade = clamp01((progress - 0.88) * 8.33);
       section.style.setProperty("--entrance-scale", (1 + progress * 1.75).toFixed(3));
       section.style.setProperty("--entrance-opacity", (1 - entranceFade).toFixed(3));
       section.style.setProperty("--interior-opacity", clamp01((progress - 0.46) * 3.8).toFixed(3));
@@ -56,7 +56,7 @@ export default function HallsJourney({ spaces }: { spaces: Space[] }) {
       section.style.setProperty("--inside-opacity", insideFade.toFixed(3));
       section.style.setProperty("--inside-y", ((1 - insideFade) * 34).toFixed(2) + "px");
       section.style.setProperty("--details-opacity", detailsFade.toFixed(3));
-      section.style.setProperty("--details-y", ((1 - detailsFade) * 42).toFixed(2) + "px");
+      section.style.setProperty("--details-y", ((1 - detailsFade) * 24).toFixed(2) + "px");
       section.style.setProperty("--scroll-note-opacity", (1 - clamp01(progress * 3.5)).toFixed(3));
     };
     const requestUpdate = () => {
