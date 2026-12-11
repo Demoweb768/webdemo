@@ -16,6 +16,7 @@ export default function InsideTour({areas}:{areas:Area[]}){
  const [loading,setLoading]=useState(true);
  const [isTravelling,setIsTravelling]=useState(false);
  const [isFullscreen,setIsFullscreen]=useState(false);
+ const [menuOpen,setMenuOpen]=useState(false);
  const [error,setError]=useState("");
  const scenes=useMemo(()=>areas.map((area,index)=>({...area,panorama:area.panorama_url||DEMO_PANORAMAS[index%DEMO_PANORAMAS.length]})),[areas]);
 
@@ -31,7 +32,7 @@ export default function InsideTour({areas}:{areas:Area[]}){
     instance=new Viewer({
      container:host.current,
      panorama:scenes[0].panorama,
-     navbar:["zoom","move"],
+     navbar:false,
      defaultZoomLvl:0,
      minFov:40,
      maxFov:100,
@@ -83,6 +84,10 @@ export default function InsideTour({areas}:{areas:Area[]}){
   {loading&&<div className="inside-360-loading"><span className="inside-360-spinner"/><span>Opening the 360° experience…</span></div>}
   {error&&<div className="inside-360-error">{error}</div>}
   <div className="inside-360-topline"><span className="inside-360-brand">DEMO CONVENTION CENTRE <i>·</i> 360° TOUR</span><span>DRAG TO LOOK AROUND</span></div>
+  <div className="inside-360-corner-nav">
+   <button type="button" className={`inside-360-menu-button${menuOpen?" is-open":""}`} aria-label={menuOpen?"Close tour navigation":"Open tour navigation"} aria-expanded={menuOpen} onClick={()=>setMenuOpen(value=>!value)}><span/><span/><span/></button>
+   {menuOpen&&<nav className="inside-360-menu-panel" aria-label="Tour navigation">{scenes.map((scene,index)=><button key={index} type="button" className={active===index?"is-active":""} disabled={loading||isTravelling} onClick={()=>{choose(index);setMenuOpen(false)}}><span>{String(index+1).padStart(2,"0")}</span>{scene.title||`Area ${index+1}`}</button>)}</nav>}
+  </div>
   <div className="inside-360-overlay-controls"><button type="button" onClick={toggleFullscreen}>{isFullscreen?"× Exit fullscreen":"⛶ Fullscreen"}</button></div>
   <div className="inside-360-bottom-panel">
    <div className="inside-360-location-copy">
