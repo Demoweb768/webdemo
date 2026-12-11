@@ -5,6 +5,7 @@ import {unstable_noStore as noStore} from "next/cache";
 import {Header,Footer} from "@/components/site-shell";
 import InsideTour from "@/components/inside-tour";
 import HallsJourney from "@/components/halls-journey";
+import GalleryExperience from "@/components/gallery-experience";
 export const dynamic="force-dynamic";
 const slugs=["about","halls","inside","events","facilities","gallery","packages","contact","faq"];
 export function generateStaticParams(){return slugs.map(page=>({page}));}
@@ -28,7 +29,7 @@ export default async function ContentPage({params}:{params:Promise<{page:string}
  {page==="halls"&&<HallsJourney spaces={(spaces||[]).map((s:any)=>({id:String(s.id),name:s.name,capacity:s.capacity,description:s.description,features:Array.isArray(s.features)?s.features:[]}))} journeySettings={...(journeyRow?.value||{}),interior_image_url:media.halls_interior_image_url}/>}
  
  {page==="inside"&&sections.length>0&&<InsideTour areas={sections}/>}
- {page==="gallery"&&<div className="live-gallery-grid">{(images||[]).map((g:any)=><figure key={g.id}><img src={g.image_url} alt={g.alt_text||g.title}/><figcaption>{g.title}</figcaption></figure>)}</div>}
+ {page==="gallery"&&<GalleryExperience images={(images||[]).map((g:any)=>({id:String(g.id),image_url:g.image_url,title:g.title,alt_text:g.alt_text}))}/>}
  {page!=="inside"&&sections.length>0&&<div className="editorial-grid">{sections.map((s:any,i:number)=><article key={s.title||i}>{s.image_url&&<img className="editorial-image" src={s.image_url} alt={s.title||"Venue section"}/>}<span>{String(i+1).padStart(2,"0")}</span><h2>{s.title}</h2><p>{s.body}</p></article>)}</div>}
  <section className="closing-cta"><p className="eyebrow">{page==="inside"?"CONTINUE YOUR JOURNEY":"YOUR OCCASION STARTS HERE"}</p><h2>{content.closing_title}</h2><Link className="button button-gold" href="/availability">Make an enquiry ↗</Link></section></main><Footer/></>
 }
