@@ -1411,15 +1411,15 @@ body{background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased
   z-index:8;
   left:clamp(20px,6vw,90px);
   right:clamp(20px,6vw,90px);
-  bottom:clamp(35px,7vh,78px);
+  bottom:clamp(24px,5vh,52px);
   opacity:var(--details-opacity,0);
   transform:translateY(var(--details-y,42px));
   pointer-events:none;
 }
-.halls-journey__details-kicker{display:block;margin-bottom:16px}
+.halls-journey__details-kicker{display:block;margin-bottom:12px}
 .halls-journey__cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .halls-journey__card{
-  min-width:0;padding:19px 20px 18px;
+  min-width:0;padding:15px 18px 14px;
   background:#101a15d9;border:1px solid #d7bd914c;
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
 }
@@ -1442,15 +1442,15 @@ body{background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased
   .halls-journey__stage{min-height:600px}
   .halls-journey__entrance{background-position:52% center}
   .halls-journey__interior{background-position:57% center}
-  .halls-journey__intro,.halls-journey__inside-copy{left:7%;bottom:23%;width:86%}
+  .halls-journey__intro{left:7%;bottom:23%;width:86%}\n  .halls-journey__inside-copy{left:7%;right:7%;top:15%;bottom:auto;width:86%}
   .halls-journey__intro h2,.halls-journey__inside-copy h2{font-size:clamp(42px,12vw,64px)}
-  .halls-journey__details{left:5%;right:5%;bottom:8%; }
+  .halls-journey__details{left:5%;right:5%;bottom:5%; }
   .halls-journey__cards{grid-template-columns:1fr;gap:6px}
-  .halls-journey__card{padding:10px 13px;background:#101a15e8}
+  .halls-journey__card{padding:9px 12px;background:#101a15d9}
   .halls-journey__card h3{font-size:20px;margin:5px 0 3px}
-  .halls-journey__card p{font-size:9px;line-height:1.45}
+  .halls-journey__card p{font-size:9px;line-height:1.35}
   .halls-journey__card>span{font-size:8px;margin-top:4px}
-  .halls-journey__details-kicker{margin-bottom:9px;font-size:8px}
+  .halls-journey__details-kicker{margin-bottom:7px;font-size:8px}
   .halls-journey__image-note{top:14px;right:12px;max-width:60%;font-size:6px;line-height:1.5}
   .halls-journey__scroll-note{bottom:24px;left:7%;right:auto}
 }
