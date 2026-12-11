@@ -13,8 +13,9 @@ export function Header() {
   const [menuLinks,setMenuLinks]=useState(links);
   const [brandName,setBrandName]=useState("DEMO");
   const [brandSubline,setBrandSubline]=useState("CONVENTION CENTRE");
+  const [brandLogo,setBrandLogo]=useState("");
   const [ctaLabel,setCtaLabel]=useState("Enquire now");
-  useEffect(()=>{publicDb.from("site_settings").select("key,value").in("key",["navigation_links","brand_name","brand_subline","header_cta_label"]).then(({data})=>{for(const item of data||[]){if(item.key==="navigation_links"&&Array.isArray(item.value))setMenuLinks(item.value);if(item.key==="brand_name"&&typeof item.value==="string")setBrandName(item.value);if(item.key==="brand_subline"&&typeof item.value==="string")setBrandSubline(item.value);if(item.key==="header_cta_label"&&typeof item.value==="string")setCtaLabel(item.value)}})},[]);
+  useEffect(()=>{publicDb.from("site_settings").select("key,value").in("key",["navigation_links","brand_name","brand_subline","brand_logo_url","header_cta_label"]).then(({data})=>{for(const item of data||[]){if(item.key==="navigation_links"&&Array.isArray(item.value))setMenuLinks(item.value);if(item.key==="brand_name"&&typeof item.value==="string")setBrandName(item.value);if(item.key==="brand_subline"&&typeof item.value==="string")setBrandSubline(item.value);if(item.key==="brand_logo_url"&&typeof item.value==="string")setBrandLogo(item.value);if(item.key==="header_cta_label"&&typeof item.value==="string")setCtaLabel(item.value)}})},[]);
   const router = useRouter();
   useEffect(() => {
     document.body.classList.toggle("mobile-menu-active", menuOpen);
@@ -31,7 +32,7 @@ export function Header() {
   };
   return (
     <header className={`site-header${menuOpen ? " menu-open" : ""}`}>
-      <Link className="brand" href="/" onClick={closeMenu}>{brandName} <span>{brandSubline}</span></Link>
+      <Link className="brand" href="/" onClick={closeMenu}>{brandLogo&&<img className="brand-logo" src={brandLogo} alt={brandName||brandSubline||"Convention centre logo"}/ >}{(brandName||brandSubline)&&<span className="brand-copy">{brandName&&<strong>{brandName}</strong>}{brandSubline&&<small>{brandSubline}</small>}</span>}</Link>
       <nav className="desktop-nav" aria-label="Main navigation">
         {menuLinks.map(([label,url]) => <Link key={url} href={url}>{label}</Link>)}
       </nav>
@@ -50,6 +51,6 @@ export function Header() {
 
 export function Footer() {
   const [footer,setFooter]=useState<Record<string,any>>({});
-  useEffect(()=>{publicDb.from("site_settings").select("key,value").in("key",["footer_tagline","footer_explore_label","footer_enquiries_label","footer_note","footer_copyright","brand_name","brand_subline","navigation_links"]).then(({data})=>{const next:Record<string,any>={};for(const item of data||[])next[item.key]=item.value;setFooter(next)})},[]);
-  return <footer className="site-footer"><div><Link className="brand" href="/">{footer.brand_name||"DEMO"} <span>{footer.brand_subline||"CONVENTION CENTRE"}</span></Link><p>{footer.footer_tagline||"A considered setting for life’s most meaningful gatherings."}</p></div><div><small>{footer.footer_explore_label||"EXPLORE"}</small>{(Array.isArray(footer.navigation_links)?footer.navigation_links:links).slice(1,6).map(([l,u]:string[]) => <Link key={u} href={u}>{l}</Link>)}</div><div><small>{footer.footer_enquiries_label||"ENQUIRIES"}</small><Link href="/availability">Check availability</Link><Link href="/contact">Contact the venue</Link><p>{footer.footer_note||"Venue details and policies are managed by the venue team."}</p></div><small className="copyright">{footer.footer_copyright||("© "+new Date().getFullYear()+" Demo Convention Centre")}</small></footer>;
+  useEffect(()=>{publicDb.from("site_settings").select("key,value").in("key",["footer_tagline","footer_explore_label","footer_enquiries_label","footer_note","footer_copyright","brand_name","brand_subline","brand_logo_url","navigation_links"]).then(({data})=>{const next:Record<string,any>={};for(const item of data||[])next[item.key]=item.value;setFooter(next)})},[]);
+  return <footer className="site-footer"><div><Link className="brand" href="/">{footer.brand_logo_url&&<img className="brand-logo" src={footer.brand_logo_url} alt={footer.brand_name||footer.brand_subline||"Convention centre logo"}/ >}{(footer.brand_name??"DEMO"||footer.brand_subline??"CONVENTION CENTRE")&&<span className="brand-copy">{(footer.brand_name??"DEMO")&&<strong>{footer.brand_name??"DEMO"}</strong>}{(footer.brand_subline??"CONVENTION CENTRE")&&<small>{footer.brand_subline??"CONVENTION CENTRE"}</small>}</span>}</Link><p>{footer.footer_tagline||"A considered setting for life’s most meaningful gatherings."}</p></div><div><small>{footer.footer_explore_label||"EXPLORE"}</small>{(Array.isArray(footer.navigation_links)?footer.navigation_links:links).slice(1,6).map(([l,u]:string[]) => <Link key={u} href={u}>{l}</Link>)}</div><div><small>{footer.footer_enquiries_label||"ENQUIRIES"}</small><Link href="/availability">Check availability</Link><Link href="/contact">Contact the venue</Link><p>{footer.footer_note||"Venue details and policies are managed by the venue team."}</p></div><small className="copyright">{footer.footer_copyright||("© "+new Date().getFullYear()+" Demo Convention Centre")}</small></footer>;
 }
