@@ -828,3 +828,25 @@ body:has(.inside-360-fullpage) #__next{height:100%}
  .inside-360-location-copy p{font-size:9px}
  .inside-360-fullpage .inside-360-locations button{padding:8px 12px}
 }
+
+
+/* Minimal corner navigation for the full-screen 360 tour */
+.inside-360-fullpage .psv-navbar{display:none!important}
+.inside-360-fullpage .inside-360-corner-nav{position:absolute;z-index:26;top:18px;left:22px;pointer-events:auto}
+.inside-360-fullpage .inside-360-menu-button{width:42px;height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #ffffff70;border-radius:2px;background:#15231dcc;color:#fff;backdrop-filter:blur(14px);cursor:pointer}
+.inside-360-fullpage .inside-360-menu-button span{display:block;width:17px;height:1.5px;background:#fff;transition:transform .2s ease,opacity .2s ease}
+.inside-360-fullpage .inside-360-menu-button.is-open span:first-child{transform:translateY(6.5px) rotate(45deg)}
+.inside-360-fullpage .inside-360-menu-button.is-open span:nth-child(2){opacity:0}
+.inside-360-fullpage .inside-360-menu-button.is-open span:last-child{transform:translateY(-6.5px) rotate(-45deg)}
+.inside-360-fullpage .inside-360-menu-panel{position:absolute;top:52px;left:0;width:min(280px,calc(100vw - 36px));max-height:min(60vh,440px);overflow:auto;padding:8px;background:#142019ed;border:1px solid #ffffff35;backdrop-filter:blur(18px);box-shadow:0 16px 45px #0005}
+.inside-360-fullpage .inside-360-menu-panel button{width:100%;display:flex;align-items:center;gap:14px;padding:13px 12px;border:0;border-bottom:1px solid #ffffff18;background:transparent;color:#e7e9e4;text-align:left;font:11px var(--font-body);cursor:pointer}
+.inside-360-fullpage .inside-360-menu-panel button:last-child{border-bottom:0}
+.inside-360-fullpage .inside-360-menu-panel button span{color:#d0b17c;font-size:9px;letter-spacing:.12em}
+.inside-360-fullpage .inside-360-menu-panel button.is-active{background:#ffffff12;color:#fff}
+.inside-360-fullpage .inside-360-menu-panel button:disabled{opacity:.5;cursor:wait}
+.inside-360-fullpage .inside-360-topline{padding-left:82px}
+@media(max-width:700px){
+ .inside-360-fullpage .inside-360-corner-nav{top:12px;left:13px}
+ .inside-360-fullpage .inside-360-menu-button{width:36px;height:36px}
+ .inside-360-fullpage .inside-360-topline{padding:17px 13px 17px 60px}
+}
