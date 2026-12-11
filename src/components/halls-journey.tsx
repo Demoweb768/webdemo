@@ -9,10 +9,7 @@ type JourneySettings = { image_url?: string; zoom_x?: number; zoom_y?: number };
 const interiorImage = "https://i.pinimg.com/originals/aa/be/f5/aabef5ca65dd8b9f9cab2caa9a73dd76.jpg";
 
 export default function HallsJourney({ spaces, journeySettings }: { spaces: Space[]; journeySettings?: JourneySettings }) {
-  const frontImage = journeySettings?.image_url || defaultFrontImage;
-  const zoomX = Math.min(100, Math.max(0, Number(journeySettings?.zoom_x ?? 50)));
-  const zoomY = Math.min(100, Math.max(0, Number(journeySettings?.zoom_y ?? 58)));
-  const sectionRef = useRef<HTMLElement>(null);
+    const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -20,11 +17,7 @@ export default function HallsJourney({ spaces, journeySettings }: { spaces: Spac
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) {
       section.style.setProperty("--journey-progress", "1");
-      section.style.setProperty("--front-scale", "2.6");
-      section.style.setProperty("--front-opacity", "0");
-      section.style.setProperty("--entrance-scale", "1.8");
-      section.style.setProperty("--entrance-opacity", "0");
-      section.style.setProperty("--door-opacity", "0");
+      section.style.setProperty("--door-opacity", "1");
       section.style.setProperty("--interior-opacity", "1");
       section.style.setProperty("--interior-scale", "0.88");
       section.style.setProperty("--left-door-angle", "-104deg");
@@ -46,22 +39,14 @@ export default function HallsJourney({ spaces, journeySettings }: { spaces: Spac
       const progress = Math.min(1, Math.max(0, -rect.top / distance));
       section.style.setProperty("--journey-progress", progress.toFixed(4));
       const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-      const frontFade = clamp01((progress - 0.18) * 4.2);
-      const entranceIn = clamp01((progress - 0.16) * 4.5);
-      const entranceOut = clamp01((progress - 0.64) * 4.2);
-      const entranceFade = entranceIn * (1 - entranceOut);
-      const doorOpen = clamp01((progress - 0.57) * 3.6);
-      const doorOpacity = clamp01((progress - 0.48) * 8) * (1 - clamp01((progress - 0.78) * 5));
+      const doorOpen = clamp01((progress - 0.08) * 2.8);
+      const doorOpacity = 1 - clamp01((progress - 0.38) * 3.2);
       const introFade = clamp01((progress - 0.25) * 4);
       const insideFade = clamp01((progress - 0.62) * 4) * (1 - clamp01((progress - 0.81) * 14.3));
       const detailsFade = clamp01((progress - 0.88) * 8.33);
-      section.style.setProperty("--front-scale", (1 + clamp01(progress / 0.58) * 1.65).toFixed(3));
-      section.style.setProperty("--front-opacity", (1 - frontFade).toFixed(3));
-      section.style.setProperty("--entrance-scale", (1.08 + clamp01((progress - 0.16) / 0.52) * 0.78).toFixed(3));
-      section.style.setProperty("--entrance-opacity", entranceFade.toFixed(3));
       section.style.setProperty("--door-opacity", doorOpacity.toFixed(3));
-      section.style.setProperty("--interior-opacity", clamp01((progress - 0.69) * 4.2).toFixed(3));
-      section.style.setProperty("--interior-scale", (1.18 - clamp01((progress - 0.72) * 0.65) * 0.3).toFixed(3));
+      section.style.setProperty("--interior-opacity", clamp01((progress - 0.24) * 2.8).toFixed(3));
+      section.style.setProperty("--interior-scale", (1.12 - clamp01((progress - 0.3) * 1.2) * 0.24).toFixed(3));
       section.style.setProperty("--left-door-angle", (-doorOpen * 104).toFixed(2) + "deg");
       section.style.setProperty("--right-door-angle", (doorOpen * 104).toFixed(2) + "deg");
       section.style.setProperty("--vignette-opacity", (1 - clamp01((progress - 0.58) * 2.2) * 0.9).toFixed(3));
@@ -90,7 +75,6 @@ export default function HallsJourney({ spaces, journeySettings }: { spaces: Spac
     <section ref={sectionRef} className="halls-journey" aria-label="A journey inside the auditorium">
       <div className="halls-journey__stage">
         <div className="halls-journey__interior" style={{ backgroundImage: `url("${interiorImage}")` }} />
-        <img className="halls-journey__front" src={frontImage} alt="Front exterior of the auditorium" style={{ transformOrigin: `${zoomX}% ${zoomY}%` }} />
         <div className="halls-journey__door halls-journey__door--left" aria-hidden="true" />
         <div className="halls-journey__door halls-journey__door--right" aria-hidden="true" />
         <div className="halls-journey__vignette" />
@@ -124,7 +108,6 @@ export default function HallsJourney({ spaces, journeySettings }: { spaces: Spac
           </div>
         </div>
         <div className="halls-journey__scroll-note"><span /> SCROLL TO ENTER</div>
-        <div className="halls-journey__image-note">DEMO AUDITORIUM VISUALS · REPLACEABLE WITH YOUR VENUE PHOTOGRAPHS</div>
       </div>
     </section>
   );
