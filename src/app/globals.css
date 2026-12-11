@@ -1224,3 +1224,80 @@ body{background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased
   border-left:0;
   border-right:0;
 }
+
+
+/* CINEMATIC EXPERIENCE REFINEMENT — consistent motion across every public page */
+[data-reveal]{
+  opacity:0;
+  transform:translate3d(0,24px,0);
+  transition:opacity .85s var(--ease),transform 1s var(--ease);
+  transition-delay:var(--reveal-delay,0ms);
+  will-change:opacity,transform;
+}
+[data-reveal][data-visible="true"]{
+  opacity:1;
+  transform:translate3d(0,0,0);
+}
+.inner-page [data-reveal]{
+  animation:none!important;
+}
+.live-space-card[data-reveal],
+.live-gallery-grid figure[data-reveal],
+.editorial-grid>article[data-reveal]{
+  transition-duration:1s;
+}
+.live-space-card img,
+.live-gallery-grid img,
+.editorial-grid .editorial-image{
+  transition:transform 1.15s var(--ease),filter .9s var(--ease);
+  filter:saturate(.9);
+}
+@media(hover:hover) and (pointer:fine){
+  .live-space-card:hover img,
+  .live-gallery-grid figure:hover img,
+  .editorial-grid article:hover .editorial-image{
+    transform:scale(1.035);
+    filter:saturate(1.04);
+  }
+  .space-card:hover .space-image{
+    transform:scale(1.045);
+    filter:saturate(1.02);
+  }
+}
+.sticky-reveal__backdrop,
+.space-image,
+.event-band{
+  background-position:center calc(50% + var(--parallax-y,0px));
+  will-change:background-position;
+}
+.sticky-reveal__backdrop{
+  transition:background-position .18s linear;
+}
+.inner-page.route-transition{
+  animation:routeSlideIn .72s cubic-bezier(.2,.7,.25,1) both;
+}
+.inner-page .closing-cta{
+  overflow:hidden;
+}
+.inner-page .closing-cta .button{
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease),background .4s var(--ease);
+}
+.inner-page .closing-cta .button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 30px rgba(27,37,28,.14);
+}
+@media(prefers-reduced-motion:reduce){
+  [data-reveal]{
+    opacity:1!important;
+    transform:none!important;
+    transition:none!important;
+    will-change:auto;
+  }
+  .sticky-reveal__backdrop,.space-image,.event-band{
+    background-position:center!important;
+    transition:none!important;
+  }
+  .live-space-card img,.live-gallery-grid img,.editorial-grid .editorial-image{
+    transition:none!important;
+  }
+}
