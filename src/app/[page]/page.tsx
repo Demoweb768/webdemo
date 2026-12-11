@@ -11,10 +11,10 @@ export function generateStaticParams(){return slugs.map(page=>({page}));}
 export default async function ContentPage({params}:{params:Promise<{page:string}>}){
  noStore();const {page}=await params;if(!slugs.includes(page))notFound();
  const db=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!);
- const [{data:content},{data:spaces},{data:images}]=await Promise.all([
+ const [{data:content},{data:spaces},{data:images},{data:journeyRow}]=await Promise.all([
   db.from("cms_pages").select("*").eq("slug",page).eq("is_published",true).maybeSingle(),
   page==="halls"?db.from("venue_spaces").select("*").eq("is_active",true).order("sort_order") : Promise.resolve({data:[]}),
-  page==="gallery"?db.from("gallery_images").select("*").eq("is_active",true).order("sort_order") : Promise.resolve({data:[]})
+  page==="gallery"?db.from("gallery_images").select("*").eq("is_active",true).order("sort_order") : Promise.resolve({data:[]}),\n  page==="halls"?db.from("site_settings").select("value").eq("key","halls_journey").maybeSingle() : Promise.resolve({data:null})
  ]);
  if(!content)return <><Header/><main className="inner-page route-transition"><p className="eyebrow">CONTENT COMING SOON</p><h1>This page is being prepared.</h1></main><Footer/></>;
  const sections=Array.isArray(content.sections)?content.sections:[];
@@ -23,7 +23,7 @@ export default async function ContentPage({params}:{params:Promise<{page:string}
  const stickyImage="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=2200&q=88";
  return <><Header/><main className="inner-page"><p className="eyebrow">{content.eyebrow}</p><h1>{content.title}</h1><p className="lead">{content.intro}</p>
  {page==="about"&&<section className="sticky-reveal sticky-reveal--inner" aria-label={stickyCopy.eyebrow}><div className="sticky-reveal__backdrop" style={{backgroundImage:"url("+stickyImage+")"}} aria-hidden="true"/><div className="sticky-reveal__panel"><p className="eyebrow">{stickyCopy.eyebrow}</p><h2>{stickyCopy.title}</h2><p>{stickyCopy.body}</p></div></section>}
- {page==="halls"&&<HallsJourney spaces={(spaces||[]).map((s:any)=>({id:String(s.id),name:s.name,capacity:s.capacity,description:s.description,features:Array.isArray(s.features)?s.features:[]}))}/>}
+ {page==="halls"&&<HallsJourney spaces={(spaces||[]).map((s:any)=>({id:String(s.id),name:s.name,capacity:s.capacity,description:s.description,features:Array.isArray(s.features)?s.features:[]}))} journeySettings={journeyRow?.value||{}}/>}
  
  {page==="inside"&&sections.length>0&&<InsideTour areas={sections}/>}
  {page==="gallery"&&<div className="live-gallery-grid">{(images||[]).map((g:any)=><figure key={g.id}><img src={g.image_url} alt={g.alt_text||g.title}/><figcaption>{g.title}</figcaption></figure>)}</div>}
