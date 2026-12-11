@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 
 type Space = { id: string; name: string; capacity: number | string; description: string; features: string[] };
 
-const frontImage = "https://aging-conference.westlake.edu.cn/images/Yungu3-30.jpg";
-const entranceImage = "https://p0.itc.cn/q_70/images03/20211210/ddb951efe1e74418b5c6bb86880a6668.jpeg";
+const frontImage = "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Beijing_Yanqi_Lake_International_Convention_and_Exhibition_Center_%2820201009123651%29.jpg/1200px-Beijing_Yanqi_Lake_International_Convention_and_Exhibition_Center_%2820201009123651%29.jpg";
+const entranceImage = frontImage;
 const interiorImage = "https://i.pinimg.com/originals/aa/be/f5/aabef5ca65dd8b9f9cab2caa9a73dd76.jpg";
 
 export default function HallsJourney({ spaces }: { spaces: Space[] }) {
@@ -87,7 +87,6 @@ export default function HallsJourney({ spaces }: { spaces: Space[] }) {
     <section ref={sectionRef} className="halls-journey" aria-label="A journey inside the auditorium">
       <div className="halls-journey__stage">
         <div className="halls-journey__interior" style={{ backgroundImage: `url("${interiorImage}")` }} />
-        <div className="halls-journey__entrance" style={{ backgroundImage: `url("${entranceImage}")` }} />
         <div className="halls-journey__front" style={{ backgroundImage: `url("${frontImage}")` }} />
         <div className="halls-journey__door halls-journey__door--left" aria-hidden="true" />
         <div className="halls-journey__door halls-journey__door--right" aria-hidden="true" />
