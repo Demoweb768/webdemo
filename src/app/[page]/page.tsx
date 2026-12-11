@@ -26,7 +26,7 @@ export default async function ContentPage({params}:{params:Promise<{page:string}
  const stickyImage=media.about_banner_image_url||"https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=2200&q=88";
  return <><Header/><main className="inner-page"><p className="eyebrow">{content.eyebrow}</p><h1>{content.title}</h1><p className="lead">{content.intro}</p>
  {page==="about"&&<section className="sticky-reveal sticky-reveal--inner" aria-label={stickyCopy.eyebrow}><div className="sticky-reveal__backdrop" style={{backgroundImage:"url("+stickyImage+")"}} aria-hidden="true"/><div className="sticky-reveal__panel"><p className="eyebrow">{stickyCopy.eyebrow}</p><h2>{stickyCopy.title}</h2><p>{stickyCopy.body}</p></div></section>}
- {page==="halls"&&<HallsJourney spaces={(spaces||[]).map((s:any)=>({id:String(s.id),name:s.name,capacity:s.capacity,description:s.description,features:Array.isArray(s.features)?s.features:[]}))} journeySettings={...(journeyRow?.value||{}),interior_image_url:media.halls_interior_image_url}/>}
+ {page==="halls"&&<HallsJourney spaces={(spaces||[]).map((s:any)=>({id:String(s.id),name:s.name,capacity:s.capacity,description:s.description,features:Array.isArray(s.features)?s.features:[]}))} journeySettings={{...(journeyRow?.value||{}),interior_image_url:media.halls_interior_image_url}}/>}
  
  {page==="inside"&&sections.length>0&&<InsideTour areas={sections}/>}
  {page==="gallery"&&<GalleryExperience images={(images||[]).map((g:any)=>({id:String(g.id),image_url:g.image_url,title:g.title,alt_text:g.alt_text}))}/>}
