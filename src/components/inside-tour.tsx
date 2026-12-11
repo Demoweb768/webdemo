@@ -93,6 +93,10 @@ export default function InsideTour({areas}:{areas:Area[]}){
     <p>{current?.body||"Move around the space by dragging your screen."}</p>
     {current?.fact_value&&<strong className="inside-360-highlight">{current.fact_value}</strong>}
    </div>
+   <div className="inside-360-step-controls" aria-label="Navigate between tour areas">
+    <button type="button" className="inside-360-step inside-360-step--previous" onClick={()=>choose(active-1)} disabled={active===0||loading||isTravelling}>← <span>Previous</span></button>
+    <button type="button" className="inside-360-step inside-360-step--next" onClick={()=>choose(active+1)} disabled={active===scenes.length-1||loading||isTravelling}><span>Next</span> →</button>
+   </div>
   </div>
   <div className="inside-360-hint">MOVE YOUR PHONE OR DRAG TO EXPLORE <span>·</span> PINCH TO ZOOM</div>
  </main>;
