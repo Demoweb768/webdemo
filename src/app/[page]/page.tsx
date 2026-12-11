@@ -14,7 +14,8 @@ export default async function ContentPage({params}:{params:Promise<{page:string}
  const [{data:content},{data:spaces},{data:images},{data:journeyRow}]=await Promise.all([
   db.from("cms_pages").select("*").eq("slug",page).eq("is_published",true).maybeSingle(),
   page==="halls"?db.from("venue_spaces").select("*").eq("is_active",true).order("sort_order") : Promise.resolve({data:[]}),
-  page==="gallery"?db.from("gallery_images").select("*").eq("is_active",true).order("sort_order") : Promise.resolve({data:[]}),\n  page==="halls"?db.from("site_settings").select("value").eq("key","halls_journey").maybeSingle() : Promise.resolve({data:null})
+  page==="gallery"?db.from("gallery_images").select("*").eq("is_active",true).order("sort_order") : Promise.resolve({data:[]}),
+  page==="halls"?db.from("site_settings").select("value").eq("key","halls_journey").maybeSingle() : Promise.resolve({data:null})
  ]);
  if(!content)return <><Header/><main className="inner-page route-transition"><p className="eyebrow">CONTENT COMING SOON</p><h1>This page is being prepared.</h1></main><Footer/></>;
  const sections=Array.isArray(content.sections)?content.sections:[];
