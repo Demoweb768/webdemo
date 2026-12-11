@@ -16,6 +16,19 @@ export default function HallsJourney({ spaces }: { spaces: Space[] }) {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) {
       section.style.setProperty("--journey-progress", "1");
+      section.style.setProperty("--entrance-scale", "2.75");
+      section.style.setProperty("--entrance-opacity", "0");
+      section.style.setProperty("--interior-opacity", "1");
+      section.style.setProperty("--interior-scale", "0.88");
+      section.style.setProperty("--left-door-angle", "-104deg");
+      section.style.setProperty("--right-door-angle", "104deg");
+      section.style.setProperty("--vignette-opacity", "0.1");
+      section.style.setProperty("--intro-opacity", "0");
+      section.style.setProperty("--inside-opacity", "1");
+      section.style.setProperty("--inside-y", "0px");
+      section.style.setProperty("--details-opacity", "1");
+      section.style.setProperty("--details-y", "0px");
+      section.style.setProperty("--scroll-note-opacity", "0");
       return;
     }
     let frame = 0;
@@ -25,6 +38,26 @@ export default function HallsJourney({ spaces }: { spaces: Space[] }) {
       const distance = Math.max(1, section.offsetHeight - window.innerHeight);
       const progress = Math.min(1, Math.max(0, -rect.top / distance));
       section.style.setProperty("--journey-progress", progress.toFixed(4));
+      const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
+      const entranceFade = clamp01((progress - 0.48) * 4.2);
+      const doorOpen = clamp01((progress - 0.43) * 3.1);
+      const introFade = clamp01((progress - 0.25) * 4);
+      const insideFade = clamp01((progress - 0.62) * 4);
+      const detailsFade = clamp01((progress - 0.76) * 5);
+      section.style.setProperty("--entrance-scale", (1 + progress * 1.75).toFixed(3));
+      section.style.setProperty("--entrance-opacity", (1 - entranceFade).toFixed(3));
+      section.style.setProperty("--interior-opacity", clamp01((progress - 0.46) * 3.8).toFixed(3));
+      section.style.setProperty("--interior-scale", (1.18 - clamp01((progress - 0.5) * 0.65) * 0.3).toFixed(3));
+      section.style.setProperty("--left-door-angle", (-doorOpen * 104).toFixed(2) + "deg");
+      section.style.setProperty("--right-door-angle", (doorOpen * 104).toFixed(2) + "deg");
+      section.style.setProperty("--vignette-opacity", (1 - clamp01((progress - 0.58) * 2.2) * 0.9).toFixed(3));
+      section.style.setProperty("--intro-opacity", (1 - introFade).toFixed(3));
+      section.style.setProperty("--intro-y", (-progress * 45).toFixed(2) + "px");
+      section.style.setProperty("--inside-opacity", insideFade.toFixed(3));
+      section.style.setProperty("--inside-y", ((1 - insideFade) * 34).toFixed(2) + "px");
+      section.style.setProperty("--details-opacity", detailsFade.toFixed(3));
+      section.style.setProperty("--details-y", ((1 - detailsFade) * 42).toFixed(2) + "px");
+      section.style.setProperty("--scroll-note-opacity", (1 - clamp01(progress * 3.5)).toFixed(3));
     };
     const requestUpdate = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
