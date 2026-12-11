@@ -1646,3 +1646,18 @@ body{background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased
 .enquiry-form .form-error,.enquiry-form .form-success{margin:0;padding:13px 15px;background:#f7f3eb}
 @media(max-width:850px){.availability-layout{grid-template-columns:1fr}.availability-aside{padding:34px 32px}.availability-aside h2{max-width:560px}.availability-aside-foot{margin-top:12px}.availability-form-panel{padding:36px 32px}}
 @media(max-width:560px){.availability-page{padding:55px 5% 75px}.availability-intro{margin-bottom:34px}.availability-intro h1{font-size:clamp(43px,12vw,60px)}.availability-intro .lead{font-size:12px}.availability-aside{padding:30px 25px}.availability-aside h2{font-size:31px}.availability-form-panel{padding:29px 21px}.availability-form-heading h2{font-size:28px}.enquiry-form{grid-template-columns:1fr;gap:17px}.enquiry-form .wide{grid-column:auto}.enquiry-form .form-section-heading{grid-column:1/-1}.form-submit-row{align-items:flex-start;flex-direction:column;gap:11px}.enquiry-form .button{width:100%}}
+
+/* Responsive brand identity and admin branding controls */
+.brand{display:inline-flex;align-items:center;gap:12px;letter-spacing:0}
+.brand-copy{display:flex;flex-direction:column;gap:4px;white-space:normal}
+.brand-copy strong{font-size:17px;line-height:1.1;letter-spacing:.12em;font-weight:600}
+.brand-copy small{font-size:8px;line-height:1.2;letter-spacing:.28em;font-weight:500}
+.brand-logo{display:block;width:auto;height:auto;max-width:64px;max-height:54px;object-fit:contain}
+.site-footer .brand-logo{max-width:70px;max-height:58px}
+.admin-brand-preview{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0}
+.admin-brand-preview img{display:block;max-width:220px;max-height:110px;object-fit:contain;padding:12px;background:#f5f2eb;border:1px solid var(--line)}
+.availability-page{max-width:1600px;margin:0 auto}
+.availability-layout{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.55fr);gap:clamp(28px,5vw,76px);align-items:start}
+.availability-form-panel{min-width:0}
+@media(max-width:900px){.availability-layout{grid-template-columns:1fr;gap:32px}.availability-aside{max-width:none}.site-header{gap:16px}.brand-copy strong{font-size:15px}}
+@media(max-width:650px){.brand{gap:8px}.brand-logo{max-width:46px;max-height:42px}.brand-copy strong{font-size:13px}.brand-copy small{font-size:7px;letter-spacing:.2em}}
