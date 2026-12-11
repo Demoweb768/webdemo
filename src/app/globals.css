@@ -1661,3 +1661,20 @@ body{background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased
 .availability-form-panel{min-width:0}
 @media(max-width:900px){.availability-layout{grid-template-columns:1fr;gap:32px}.availability-aside{max-width:none}.site-header{gap:16px}.brand-copy strong{font-size:15px}}
 @media(max-width:650px){.brand{gap:8px}.brand-logo{max-width:46px;max-height:42px}.brand-copy strong{font-size:13px}.brand-copy small{font-size:7px;letter-spacing:.2em}}
+
+/* Contact details and social links in the luxury admin and public footer */
+.admin-social-list{display:grid;gap:10px;margin:16px 0 22px}
+.admin-social-row{display:grid;grid-template-columns:minmax(170px,.65fr) minmax(220px,1.35fr);gap:16px;align-items:center;padding:13px 15px;background:#f7f4ed;border:1px solid #e4ded2}
+.admin-social-toggle{display:flex;align-items:center;gap:9px;font-size:12px}
+.admin-social-toggle input{width:16px;height:16px;accent-color:#a58a62}
+.admin-social-toggle small{font-size:9px;color:#8b887e;margin-left:auto}
+.admin-social-row>input{width:100%;min-width:0;padding:12px;border:1px solid #ded8cc;background:#fff;font:12px Manrope}
+.footer-socials{display:flex;flex-direction:column;gap:13px}
+.footer-socials>small{font-size:9px;letter-spacing:.2em;color:var(--gold)}
+.footer-socials>div{display:flex;gap:11px;flex-wrap:wrap}
+.footer-socials a,.footer-whatsapp{display:inline-flex;align-items:center;justify-content:center}
+.footer-socials a{width:36px;height:36px;border:1px solid #c6ad8055;color:#e7dfd0}
+.footer-socials svg,.footer-whatsapp svg{width:17px;height:17px}
+.footer-socials a:hover,.footer-whatsapp:hover{background:#b99a68;color:#20251f}
+.footer-whatsapp{justify-content:flex-start!important;gap:8px!important;color:#d6c59f!important}
+@media(max-width:700px){.admin-social-row{grid-template-columns:1fr;gap:10px}.admin-social-toggle small{margin-left:auto}.site-footer{grid-template-columns:1fr 1fr;gap:30px}.footer-socials{grid-column:1/-1}}
